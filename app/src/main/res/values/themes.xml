@@ -1,0 +1,4 @@
+<resources>
+
+    <style name="Theme.AidlTest" parent="Theme.MaterialComponents.Light" />
+</resources>

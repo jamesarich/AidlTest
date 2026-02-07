@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <queries>
+        <intent>
+            <action android:name="com.geeksville.mesh.Service" />
+        </intent>
+        <package android:name="com.geeksville.mesh" />
+        <package android:name="com.geeksville.mesh.google.debug" />
+        <package android:name="com.geeksville.mesh.debug" />
+        <package android:name="org.meshtastic.android" />
+        <package android:name="org.meshtastic.android.debug" />
+    </queries>
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AidlTest">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.AidlTest">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <receiver
+            android:name=".service.MeshtasticPacketReceiver"
+            android:exported="true">
+            <intent-filter>
+                <!-- Packet broadcasts -->
+                <action android:name="com.geeksville.mesh.RECEIVED.TEXT_MESSAGE_APP" />
+                <action android:name="com.geeksville.mesh.RECEIVED.POSITION_APP" />
+                <action android:name="com.geeksville.mesh.RECEIVED.TELEMETRY_APP" />
+                <action android:name="com.geeksville.mesh.RECEIVED.NODEINFO_APP" />
+                <action android:name="com.geeksville.mesh.RECEIVED_MESH_PACKET" />
+
+                <!-- Status broadcasts -->
+                <action android:name="com.geeksville.mesh.NODE_CHANGE" />
+                <action android:name="com.geeksville.mesh.CONNECTION_CHANGED" />
+                <action android:name="com.geeksville.mesh.MESH_CONNECTED" />
+                <action android:name="com.geeksville.mesh.MESSAGE_STATUS" />
+            </intent-filter>
+        </receiver>
+    </application>
+
+</manifest>
